@@ -9,7 +9,12 @@ description = "SigmaOS component: logrotate"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 dirs = "5.0"
+chrono = { version = "0.4.45", features = ["serde"] }
+thiserror = "2.0.21"
 
 [[bin]]
 name = "sigmaos-logrotate"
 path = "src/main.rs"
+
+[dev-dependencies]
+tempfile = "3.27.0"
