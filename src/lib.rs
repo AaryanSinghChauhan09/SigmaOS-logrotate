@@ -47,7 +47,7 @@ impl RotationFrequency {
     }
 
     /// Parses a frequency from string.
-    pub fn from_str(s: &str) -> Self {
+    pub fn parse(s: &str) -> Self {
         match s {
             "daily" => RotationFrequency::Daily,
             "weekly" => RotationFrequency::Weekly,
@@ -94,12 +94,19 @@ pub struct LogRule {
 
 impl LogRule {
     /// Creates a new log rotation rule.
-    pub fn new(id: String, path: String, rotate_count: u32, size_mb: u32) -> Result<Self, LogrotateError> {
+    pub fn new(
+        id: String,
+        path: String,
+        rotate_count: u32,
+        size_mb: u32,
+    ) -> Result<Self, LogrotateError> {
         if path.is_empty() {
             return Err(LogrotateError::InvalidRule("path cannot be empty".into()));
         }
         if rotate_count == 0 {
-            return Err(LogrotateError::InvalidRule("rotate_count must be greater than 0".into()));
+            return Err(LogrotateError::InvalidRule(
+                "rotate_count must be greater than 0".into(),
+            ));
         }
 
         let now = Utc::now();
@@ -399,19 +406,21 @@ mod tests {
 
     #[test]
     fn test_rotation_frequency_parsing() {
-        assert_eq!(RotationFrequency::from_str("daily"), RotationFrequency::Daily);
-        assert_eq!(RotationFrequency::from_str("weekly"), RotationFrequency::Weekly);
-        assert_eq!(RotationFrequency::from_str("_custom._freq"), RotationFrequency::Custom("_custom._freq".to_string()));
+        assert_eq!(RotationFrequency::parse("daily"), RotationFrequency::Daily);
+        assert_eq!(
+            RotationFrequency::parse("weekly"),
+            RotationFrequency::Weekly
+        );
+        assert_eq!(
+            RotationFrequency::parse("_custom._freq"),
+            RotationFrequency::Custom("_custom._freq".to_string())
+        );
     }
 
     #[test]
     fn test_log_rule_creation() {
-        let rule = LogRule::new(
-            "syslog".to_string(),
-            "/var/log/syslog".to_string(),
-            7,
-            100,
-        ).unwrap();
+        let rule =
+            LogRule::new("syslog".to_string(), "/var/log/syslog".to_string(), 7, 100).unwrap();
         assert_eq!(rule.id, "syslog");
         assert_eq!(rule.path, "/var/log/syslog");
         assert_eq!(rule.rotate_count, 7);
@@ -423,30 +432,18 @@ mod tests {
     #[test]
     fn test_log_rule_validation() {
         // Empty path should fail
-        assert!(LogRule::new(
-            "syslog".to_string(),
-            "".to_string(),
-            7,
-            100,
-        ).is_err());
+        assert!(LogRule::new("syslog".to_string(), "".to_string(), 7, 100,).is_err());
 
         // Zero rotate_count should fail
-        assert!(LogRule::new(
-            "syslog".to_string(),
-            "/var/log/syslog".to_string(),
-            0,
-            100,
-        ).is_err());
+        assert!(
+            LogRule::new("syslog".to_string(), "/var/log/syslog".to_string(), 0, 100,).is_err()
+        );
     }
 
     #[test]
     fn test_log_rule_settings() {
-        let mut rule = LogRule::new(
-            "syslog".to_string(),
-            "/var/log/syslog".to_string(),
-            7,
-            100,
-        ).unwrap();
+        let mut rule =
+            LogRule::new("syslog".to_string(), "/var/log/syslog".to_string(), 7, 100).unwrap();
 
         rule.set_frequency(RotationFrequency::Weekly);
         assert_eq!(rule.frequency, RotationFrequency::Weekly);
@@ -464,17 +461,16 @@ mod tests {
         assert_eq!(rule.dateformat, Some("%Y%m%d".to_string()));
 
         rule.set_postrotate("systemctl reload rsyslog".to_string());
-        assert_eq!(rule.postrotate, Some("systemctl reload rsyslog".to_string()));
+        assert_eq!(
+            rule.postrotate,
+            Some("systemctl reload rsyslog".to_string())
+        );
     }
 
     #[test]
     fn test_log_rule_rotation() {
-        let mut rule = LogRule::new(
-            "syslog".to_string(),
-            "/var/log/syslog".to_string(),
-            7,
-            100,
-        ).unwrap();
+        let mut rule =
+            LogRule::new("syslog".to_string(), "/var/log/syslog".to_string(), 7, 100).unwrap();
 
         // Initially needs rotation
         assert!(rule.needs_rotation());
@@ -494,12 +490,8 @@ mod tests {
     #[test]
     fn test_add_rule() {
         let mut config = LogrotateConfig::new();
-        let rule = LogRule::new(
-            "syslog".to_string(),
-            "/var/log/syslog".to_string(),
-            7,
-            100,
-        ).unwrap();
+        let rule =
+            LogRule::new("syslog".to_string(), "/var/log/syslog".to_string(), 7, 100).unwrap();
         config.add_rule(rule).unwrap();
 
         assert_eq!(config.rules.len(), 1);
@@ -509,12 +501,8 @@ mod tests {
     #[test]
     fn test_remove_rule() {
         let mut config = LogrotateConfig::new();
-        let rule = LogRule::new(
-            "syslog".to_string(),
-            "/var/log/syslog".to_string(),
-            7,
-            100,
-        ).unwrap();
+        let rule =
+            LogRule::new("syslog".to_string(), "/var/log/syslog".to_string(), 7, 100).unwrap();
         config.add_rule(rule).unwrap();
         assert_eq!(config.rules.len(), 1);
 
@@ -526,18 +514,10 @@ mod tests {
     #[test]
     fn test_list_rules_needing_rotation() {
         let mut config = LogrotateConfig::new();
-        let rule1 = LogRule::new(
-            "syslog".to_string(),
-            "/var/log/syslog".to_string(),
-            7,
-            100,
-        ).unwrap();
-        let mut rule2 = LogRule::new(
-            "auth".to_string(),
-            "/var/log/auth.log".to_string(),
-            7,
-            100,
-        ).unwrap();
+        let rule1 =
+            LogRule::new("syslog".to_string(), "/var/log/syslog".to_string(), 7, 100).unwrap();
+        let mut rule2 =
+            LogRule::new("auth".to_string(), "/var/log/auth.log".to_string(), 7, 100).unwrap();
         rule2.record_rotation(); // Just rotated
 
         config.add_rule(rule1).unwrap();
@@ -563,17 +543,18 @@ mod tests {
         let config_path = temp_dir.path().join("logrotate.json");
         let mut manager = LogrotateManager::new(config_path).unwrap();
 
-        let rule = LogRule::new(
-            "syslog".to_string(),
-            "/var/log/syslog".to_string(),
-            7,
-            100,
-        ).unwrap();
+        let rule =
+            LogRule::new("syslog".to_string(), "/var/log/syslog".to_string(), 7, 100).unwrap();
         manager.add_rule(rule).unwrap();
 
         let rotated = manager.rotate_all().unwrap();
         assert_eq!(rotated, 1);
-        assert!(manager.config.get_rule("syslog").unwrap().lastrotated.is_some());
+        assert!(manager
+            .config
+            .get_rule("syslog")
+            .unwrap()
+            .lastrotated
+            .is_some());
     }
 
     #[test]

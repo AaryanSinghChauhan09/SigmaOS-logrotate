@@ -1,4 +1,4 @@
-use sigmaos_logrotate::{LogrotateManager, LogRule, RotationFrequency, CompressionMethod};
+use sigmaos_logrotate::{CompressionMethod, LogRule, LogrotateManager, RotationFrequency};
 use std::path::PathBuf;
 use std::process;
 
@@ -37,17 +37,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let result = match args[1].as_str() {
         "add" => {
             if args.len() < 6 {
-                eprintln!("Usage: {} add <id> <path> <rotate_count> <size_mb>", args[0]);
+                eprintln!(
+                    "Usage: {} add <id> <path> <rotate_count> <size_mb>",
+                    args[0]
+                );
                 process::exit(1);
             }
             let rotate_count: u32 = args[4].parse().unwrap_or(7);
             let size_mb: u32 = args[5].parse().unwrap_or(100);
-            let rule = LogRule::new(
-                args[2].clone(),
-                args[3].clone(),
-                rotate_count,
-                size_mb,
-            )?;
+            let rule = LogRule::new(args[2].clone(), args[3].clone(), rotate_count, size_mb)?;
             manager.add_rule(rule)?;
             manager.save()?;
             println!("Rule '{}' added successfully", args[2]);
@@ -72,8 +70,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let rules = manager.list_rules();
             println!("Log Rotation Rules: {}", rules.len());
             for rule in rules {
-                println!("  {}: {} (rotate: {}, size: {}MB, freq: {})",
-                    rule.id, rule.path, rule.rotate_count, rule.size_mb, rule.frequency.as_str());
+                println!(
+                    "  {}: {} (rotate: {}, size: {}MB, freq: {})",
+                    rule.id,
+                    rule.path,
+                    rule.rotate_count,
+                    rule.size_mb,
+                    rule.frequency.as_str()
+                );
             }
             Ok(())
         }
@@ -81,9 +85,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let rules = manager.list_rules_needing_rotation();
             println!("Rules needing rotation: {}", rules.len());
             for rule in rules {
-                println!("  {}: {} (last rotated: {})",
-                    rule.id, rule.path,
-                    rule.lastrotated.map(|t| t.to_string()).unwrap_or_else(|| "never".to_string()));
+                println!(
+                    "  {}: {} (last rotated: {})",
+                    rule.id,
+                    rule.path,
+                    rule.lastrotated
+                        .map(|t| t.to_string())
+                        .unwrap_or_else(|| "never".to_string())
+                );
             }
             Ok(())
         }
@@ -113,7 +122,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 eprintln!("Usage: {} set-frequency <id> <freq>", args[0]);
                 process::exit(1);
             }
-            let frequency = RotationFrequency::from_str(&args[3]);
+            let frequency = RotationFrequency::parse(&args[3]);
             if let Some(rule) = manager.config.get_rule_mut(&args[2]) {
                 rule.set_frequency(frequency);
                 manager.save()?;
@@ -167,7 +176,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Logrotate Status:");
             println!("  Enabled: {}", manager.is_enabled());
             println!("  Total rules: {}", manager.list_rules().len());
-            println!("  Rules needing rotation: {}", manager.list_rules_needing_rotation().len());
+            println!(
+                "  Rules needing rotation: {}",
+                manager.list_rules_needing_rotation().len()
+            );
             Ok(())
         }
         "path" => {
