@@ -1,6 +1,6 @@
 ---
 name: sigmaos-logrotate-maintenance
-description: Maintain SigmaOS-logrotate (component): SigmaOS component
+description: "Maintain SigmaOS-logrotate (component): SigmaOS component"
 ---
 
 # SigmaOS-logrotate Maintenance & Parity Skill
