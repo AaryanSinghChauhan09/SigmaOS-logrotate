@@ -1,9 +1,18 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#![forbid(unsafe_code)]
+//! sigmaos-logrotate — log rotation policy and execution CLI.
+
 use sigmaos_logrotate::{CompressionMethod, LogRule, LogrotateManager, RotationFrequency};
 use std::path::PathBuf;
 use std::process;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().collect();
+    if args.len() >= 2 && (args[1] == "--help" || args[1] == "-h") {
+        println!("Usage: {} <command> [args]", args[0]);
+        println!("Commands: add, remove, list, list-needing-rotation, rotate, rotate-all, set-frequency, set-compression, enable, disable, status, path");
+        return Ok(());
+    }
     if args.len() < 2 {
         eprintln!("Usage: {} <command> [args]", args[0]);
         eprintln!("Commands:");
@@ -43,8 +52,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 );
                 process::exit(1);
             }
-            let rotate_count: u32 = args[4].parse().unwrap_or(7);
-            let size_mb: u32 = args[5].parse().unwrap_or(100);
+            let rotate_count: u32 = args[4].parse().map_err(|_| {
+                format!(
+                    "invalid rotate_count '{}' (expected unsigned integer)",
+                    args[4]
+                )
+            })?;
+            let size_mb: u32 = args[5].parse().map_err(|_| {
+                format!("invalid size_mb '{}' (expected unsigned integer)", args[5])
+            })?;
             let rule = LogRule::new(args[2].clone(), args[3].clone(), rotate_count, size_mb)?;
             manager.add_rule(rule)?;
             manager.save()?;
