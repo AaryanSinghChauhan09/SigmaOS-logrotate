@@ -1,6 +1,6 @@
 # SigmaOS-logrotate Component Wiki
 
-SigmaOS component
+sigmaos-logrotate — log rotation policy and execution CLI
 
 ## Overview
 
