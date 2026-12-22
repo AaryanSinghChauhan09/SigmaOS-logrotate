@@ -4,5 +4,9 @@ kind = "component"
 version = "0.1.0"
 description = "sigmaos-logrotate — log rotation policy and execution CLI"
 
+[contract]
+provides = ["sigmaos-logrotate"]
+depends_on = []
+
 [maturity]
 status = "implemented"

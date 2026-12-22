@@ -6,7 +6,7 @@ sigmaos-logrotate — log rotation policy and execution CLI
 
 SigmaOS-logrotate is a SigmaOS component. **Kind:** component
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-logrotate`
 
 **Depends on:** (none)
 
