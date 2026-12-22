@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-logrotate
 - **Description:** sigmaos-logrotate — log rotation policy and execution CLI
-- **Implementation:** Rust — 3 source file(s), ~832 LOC + 1 shell script(s), ~77 LOC
+- **Implementation:** Rust — 3 source file(s), ~832 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: replace placeholder wiki description with real component description (2026-12-21)
+- **Last commit:** fix: define root before repo_of so check resolves deps under set -u (2026-12-22)
 - **Working tree:** clean
 
 ## Connection status
