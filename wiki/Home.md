@@ -1,10 +1,10 @@
 # SigmaOS-logrotate
 
-sigmaos-logrotate — log rotation policy and execution CLI.
+Log rotation policy and execution CLI.
 
 ## Overview
 
-`SigmaOS-logrotate` — sigmaos-logrotate — log rotation policy and execution CLI. It follows the fleet-wide
+`SigmaOS-logrotate` — Log rotation policy and execution CLI. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

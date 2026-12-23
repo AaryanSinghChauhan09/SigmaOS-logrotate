@@ -1,6 +1,6 @@
 # SigmaOS-logrotate
 
-- **Description:** sigmaos-logrotate — log rotation policy and execution CLI
+- **Description:** Log rotation policy and execution CLI
 - **Kind:** component
 - **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~784 non-empty LOC

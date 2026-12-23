@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** sigmaos-logrotate — log rotation policy and execution CLI
+- **Description:** Log rotation policy and execution CLI
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-logrotate` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
