@@ -2,7 +2,7 @@
 
 - **Description:** Log rotation policy and execution CLI
 - **Kind:** component
-- **Language:** Rust · **Maturity:** Implemented
+- **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~784 non-empty LOC
 - **Tests:** `tests/` present
 - **Provides:** `sigmaos-logrotate`
@@ -12,6 +12,10 @@
 ```
 Usage: {} add <id> <path> <rotate_count> <size_mb>
 ```
+
+## Test evidence
+
+GitHub Actions CI workflow present (.github/workflows)
 
 ## Quick start
 
