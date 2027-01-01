@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: log rotation policy and execution tool
- log rotation policy and execution tool
+ SigmaOS component: log rotation policy and execution tool
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
