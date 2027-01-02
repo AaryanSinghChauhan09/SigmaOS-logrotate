@@ -1,6 +1,7 @@
 ## SigmaOS-logrotate
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-logrotate — Development Plan
 - [logrotate_Wiki](logrotate_Wiki.md) — SigmaOS-logrotate Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-logrotate — Regression Matrix
 - [SIGMAOS-LOGROTATE_Wiki](SIGMAOS-LOGROTATE_Wiki.md) — SigmaOS-SigmaOS-logrotate Component Wiki
